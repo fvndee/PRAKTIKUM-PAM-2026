@@ -65,6 +65,15 @@ fun main() = runBlocking {
     println("total   : $serentak ms")
 
     println()
+    println("-- async { }.await() satu baris (salah) --")
+    val satuBaris = measureTimeMillis {
+        val laporan = async { ambilLaporan(7) }.await()
+        val riwayat = async { ambilRiwayat(7) }.await()
+        println("laporan : ${laporan.ringkas()} / riwayat: ${riwayat.size} entri")
+    }
+    println("total   : $satuBaris ms")
+
+    println()
     println("-- muatDetail (withContext Dispatchers.IO) --")
     val detail = muatDetail(7)
     println("detail  : ${detail.judul}")
