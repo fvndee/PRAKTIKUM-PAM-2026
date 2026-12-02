@@ -14,9 +14,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.tugas4.ui.bagian1.FormLaporanRemember
 import com.example.tugas4.ui.bagian1.FormLaporanVariabelBiasa
 
 /** Log di layar supaya keluaran `println` ikut terlihat tanpa Logcat. */
@@ -44,6 +49,11 @@ fun Tugas4App() {
 
                 Text("1. variabel biasa + println", style = MaterialTheme.typography.titleMedium)
                 FormLaporanVariabelBiasa()
+                Spacer(Modifier.height(16.dp))
+
+                Text("2. remember + mutableStateOf", style = MaterialTheme.typography.titleMedium)
+                var pakaiRemember by remember { mutableStateOf(true) }
+                FormLaporanRemember(pakaiRemember) { pakaiRemember = !pakaiRemember }
             }
         }
     }
