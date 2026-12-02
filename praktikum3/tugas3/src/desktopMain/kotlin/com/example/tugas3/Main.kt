@@ -9,6 +9,11 @@ fun main(args: Array<String>) {
     val bagian = args.firstOrNull { it.startsWith("--bagian=") }
         ?.substringAfter("--bagian=")?.toIntOrNull() ?: 0
 
+    args.firstOrNull { it.startsWith("--render=") }?.let {
+        renderKePng(it.substringAfter("--render="))
+        return
+    }
+
     application {
         Window(
             onCloseRequest = ::exitApplication,
