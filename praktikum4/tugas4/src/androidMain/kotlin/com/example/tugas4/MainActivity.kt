@@ -9,6 +9,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { Tugas4App() }
+        val bagian = intent.getIntExtra("bagian", 0)
+        setContent { Tugas4App(bagian) }
     }
 }

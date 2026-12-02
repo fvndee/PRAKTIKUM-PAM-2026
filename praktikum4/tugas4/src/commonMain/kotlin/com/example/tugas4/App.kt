@@ -25,6 +25,7 @@ import com.example.tugas4.ui.bagian1.FormLaporanRemember
 import com.example.tugas4.ui.bagian1.FormLaporanVariabelBiasa
 import com.example.tugas4.ui.bagian1.FormPutarLayar
 import com.example.tugas4.ui.bagian1.TigaGayaState
+import com.example.tugas4.ui.bagian2.FormHoisting
 
 /** Log di layar supaya keluaran `println` ikut terlihat tanpa Logcat. */
 object Catatan {
@@ -36,7 +37,7 @@ object Catatan {
 }
 
 @Composable
-fun Tugas4App() {
+fun Tugas4App(bagian: Int = 0) {
     MaterialTheme {
         Surface(modifier = Modifier.fillMaxSize()) {
             Column(
@@ -46,25 +47,48 @@ fun Tugas4App() {
                     .padding(16.dp)
                     .verticalScroll(rememberScrollState()),
             ) {
-                Text("Bagian 1 - State dan recomposition", style = MaterialTheme.typography.titleLarge)
-                Spacer(Modifier.height(12.dp))
-
-                Text("1. variabel biasa + println", style = MaterialTheme.typography.titleMedium)
-                FormLaporanVariabelBiasa()
-                Spacer(Modifier.height(16.dp))
-
-                Text("2. remember + mutableStateOf", style = MaterialTheme.typography.titleMedium)
-                var pakaiRemember by remember { mutableStateOf(true) }
-                FormLaporanRemember(pakaiRemember) { pakaiRemember = !pakaiRemember }
-                Spacer(Modifier.height(16.dp))
-
-                Text("3. rememberSaveable (uji putar layar)", style = MaterialTheme.typography.titleMedium)
-                FormPutarLayar()
-                Spacer(Modifier.height(16.dp))
-
-                Text("4. tiga gaya penulisan state yang sama", style = MaterialTheme.typography.titleMedium)
-                TigaGayaState()
+                when (bagian) {
+                    1 -> Bagian1()
+                    2 -> Bagian2()
+                    else -> {
+                        Bagian1()
+                        Spacer(Modifier.height(28.dp))
+                        Bagian2()
+                    }
+                }
             }
         }
     }
+}
+
+@Composable
+private fun Bagian1() {
+    Text("Bagian 1 - State dan recomposition", style = MaterialTheme.typography.titleLarge)
+    Spacer(Modifier.height(12.dp))
+
+    Text("1. variabel biasa + println", style = MaterialTheme.typography.titleMedium)
+    FormLaporanVariabelBiasa()
+    Spacer(Modifier.height(16.dp))
+
+    Text("2. remember + mutableStateOf", style = MaterialTheme.typography.titleMedium)
+    var pakaiRemember by remember { mutableStateOf(true) }
+    FormLaporanRemember(pakaiRemember) { pakaiRemember = !pakaiRemember }
+    Spacer(Modifier.height(16.dp))
+
+    Text("3. rememberSaveable (uji putar layar)", style = MaterialTheme.typography.titleMedium)
+    FormPutarLayar()
+    Spacer(Modifier.height(16.dp))
+
+    Text("4. tiga gaya penulisan state yang sama", style = MaterialTheme.typography.titleMedium)
+    TigaGayaState()
+}
+
+@Composable
+private fun Bagian2() {
+    Text("Bagian 2 - State turun, event naik", style = MaterialTheme.typography.titleLarge)
+    Spacer(Modifier.height(12.dp))
+
+    Text("1. KolomTeks stateless untuk judul, lokasi, deskripsi",
+        style = MaterialTheme.typography.titleMedium)
+    FormHoisting()
 }
