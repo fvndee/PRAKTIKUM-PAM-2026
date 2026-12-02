@@ -2,6 +2,7 @@ package com.example.tugas2
 
 import com.example.tugas2.model.Laporan
 import com.example.tugas2.model.StatusLaporan
+import com.example.tugas2.model.adaFoto
 import com.example.tugas2.model.label
 import com.example.tugas2.model.ringkas
 import kotlinx.coroutines.runBlocking
@@ -21,4 +22,10 @@ fun main() = runBlocking {
     println("b                   : $b")
     println("a.status is Baru    : ${a.status is StatusLaporan.Baru}")
     println("b.status is Diproses: ${b.status is StatusLaporan.Diproses}")
+    println("a.adaFoto()         : ${a.adaFoto()}")
+
+    val c = a.copy(fotoUrl = "https://contoh.com/foto.jpg")
+    val d = a.copy(fotoUrl = "   ")
+    println("c.adaFoto()         : ${c.adaFoto()}")
+    println("d.adaFoto() (spasi) : ${d.adaFoto()}")
 }
