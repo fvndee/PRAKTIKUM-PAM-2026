@@ -1,17 +1,32 @@
 package com.example.tugas4
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.tugas4.ui.bagian1.FormLaporanVariabelBiasa
+
+/** Log di layar supaya keluaran `println` ikut terlihat tanpa Logcat. */
+object Catatan {
+    val baris = mutableStateListOf<String>()
+    fun tulis(teks: String) {
+        println(teks)
+        baris.add(teks)
+    }
+}
 
 @Composable
 fun Tugas4App() {
@@ -21,10 +36,14 @@ fun Tugas4App() {
                 modifier = Modifier
                     .fillMaxSize()
                     .windowInsetsPadding(WindowInsets.safeDrawing)
-                    .padding(16.dp),
+                    .padding(16.dp)
+                    .verticalScroll(rememberScrollState()),
             ) {
-                Text("Tugas 4 - State dan MVVM", style = MaterialTheme.typography.titleLarge)
-                Text("Kerangka siap. Jawaban tiap pertanyaan ditambahkan satu per satu.")
+                Text("Bagian 1 - State dan recomposition", style = MaterialTheme.typography.titleLarge)
+                Spacer(Modifier.height(12.dp))
+
+                Text("1. variabel biasa + println", style = MaterialTheme.typography.titleMedium)
+                FormLaporanVariabelBiasa()
             }
         }
     }
