@@ -25,6 +25,7 @@ import com.example.tugas4.ui.bagian1.FormLaporanRemember
 import com.example.tugas4.ui.bagian1.FormLaporanVariabelBiasa
 import com.example.tugas4.ui.bagian1.FormPutarLayar
 import com.example.tugas4.ui.bagian1.TigaGayaState
+import com.example.tugas4.ui.bagian2.FormDenganKosongkan
 import com.example.tugas4.ui.bagian2.FormHoisting
 
 /** Log di layar supaya keluaran `println` ikut terlihat tanpa Logcat. */
@@ -91,4 +92,9 @@ private fun Bagian2() {
     Text("1. KolomTeks stateless untuk judul, lokasi, deskripsi",
         style = MaterialTheme.typography.titleMedium)
     FormHoisting()
+    Spacer(Modifier.height(20.dp))
+
+    Text("2. Tambahkan tombol Kosongkan di FormLaporan",
+        style = MaterialTheme.typography.titleMedium)
+    FormDenganKosongkan()
 }
