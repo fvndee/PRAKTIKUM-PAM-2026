@@ -17,6 +17,8 @@ fun main() = runBlocking {
     println("b.status.label()    : ${b.status.label()}")
     println("a.fotoUrl?.length ?: 0 : ${a.fotoUrl?.length ?: 0}")
     println("a.ringkas()         : ${a.ringkas()}")
-    println("a                 : $a")
-    println("b                 : $b")
+    println("a                   : $a")
+    println("b                   : $b")
+    println("a.status is Baru    : ${a.status is StatusLaporan.Baru}")
+    println("b.status is Diproses: ${b.status is StatusLaporan.Diproses}")
 }
