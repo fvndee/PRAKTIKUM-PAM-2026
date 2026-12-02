@@ -19,6 +19,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tugas3.ui.SapaPelapor
+import com.example.tugas3.ui.components.BarisLokasi
+import com.example.tugas3.ui.components.BarisLokasiTanpaWeight
 import com.example.tugas3.ui.components.TombolAksi
 
 @Composable
@@ -74,6 +76,12 @@ private fun Bagian2() {
     Text("Bagian 2 - Column, Row, Box, Modifier", fontWeight = FontWeight.Bold, fontSize = 18.sp)
     Spacer(Modifier.height(12.dp))
     IsiAlignment()
+    Spacer(Modifier.height(20.dp))
+    Text("weight(2f) lokasi / weight(1f) waktu", fontWeight = FontWeight.SemiBold)
+    BarisLokasi(lokasi = "GKU 1 R201", waktu = "08.40")
+    Spacer(Modifier.height(12.dp))
+    Text("tanpa weight", fontWeight = FontWeight.SemiBold)
+    BarisLokasiTanpaWeight(lokasi = "GKU 1 R201", waktu = "08.40")
 }
 
 @Composable
