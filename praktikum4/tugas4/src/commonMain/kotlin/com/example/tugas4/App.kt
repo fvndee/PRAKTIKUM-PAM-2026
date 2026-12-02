@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.tugas4.ui.bagian1.FormLaporanRemember
 import com.example.tugas4.ui.bagian1.FormLaporanVariabelBiasa
+import com.example.tugas4.ui.bagian1.FormPutarLayar
 
 /** Log di layar supaya keluaran `println` ikut terlihat tanpa Logcat. */
 object Catatan {
@@ -54,6 +55,10 @@ fun Tugas4App() {
                 Text("2. remember + mutableStateOf", style = MaterialTheme.typography.titleMedium)
                 var pakaiRemember by remember { mutableStateOf(true) }
                 FormLaporanRemember(pakaiRemember) { pakaiRemember = !pakaiRemember }
+                Spacer(Modifier.height(16.dp))
+
+                Text("3. rememberSaveable (uji putar layar)", style = MaterialTheme.typography.titleMedium)
+                FormPutarLayar()
             }
         }
     }
