@@ -18,9 +18,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tugas3.model.Laporan
+import com.example.tugas3.model.StatusLaporan
 import com.example.tugas3.ui.SapaPelapor
 import com.example.tugas3.ui.components.BarisLokasi
 import com.example.tugas3.ui.components.BarisLokasiTanpaWeight
+import com.example.tugas3.ui.components.KartuLaporan
 import com.example.tugas3.ui.components.TombolAksi
 
 @Composable
@@ -88,5 +91,17 @@ private fun Bagian2() {
 private fun Bagian3() {
     Text("Bagian 3 - Komponen dan LazyColumn", fontWeight = FontWeight.Bold, fontSize = 18.sp)
     Spacer(Modifier.height(12.dp))
-    Text("belum diisi", color = Color.Gray)
+    KartuLaporan(
+        Laporan(7, "Proyektor mati", "GKU 1 R201", "foto.jpg", StatusLaporan.Diproses("Pak Joko")),
+    )
+    Spacer(Modifier.height(8.dp))
+    KartuLaporan(
+        Laporan(8, "AC tidak dingin", "Lab TI 2", null, StatusLaporan.Baru),
+        ringkas = true,
+    )
+    Spacer(Modifier.height(8.dp))
+    KartuLaporan(
+        Laporan(9, "Kursi patah", "GKU 1 R201", null, StatusLaporan.Ditolak("salah ruang")),
+        ringkas = true,
+    )
 }
