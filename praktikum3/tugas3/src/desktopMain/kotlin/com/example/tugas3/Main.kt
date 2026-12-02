@@ -5,14 +5,17 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 
-fun main() {
+fun main(args: Array<String>) {
+    val bagian = args.firstOrNull { it.startsWith("--bagian=") }
+        ?.substringAfter("--bagian=")?.toIntOrNull() ?: 0
+
     application {
         Window(
             onCloseRequest = ::exitApplication,
-            title = "LaporKampus",
+            title = if (bagian > 0) "LaporKampus - Bagian $bagian" else "LaporKampus",
             state = rememberWindowState(width = 420.dp, height = 860.dp),
         ) {
-            LaporKampusApp()
+            if (bagian > 0) HalamanLatihan(bagian) else LaporKampusApp()
         }
     }
 }

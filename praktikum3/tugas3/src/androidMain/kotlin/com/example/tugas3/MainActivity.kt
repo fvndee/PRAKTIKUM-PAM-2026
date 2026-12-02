@@ -9,6 +9,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { LaporKampusApp() }
+        val bagian = intent.getIntExtra("bagian", 0)
+        setContent {
+            if (bagian > 0) HalamanLatihan(bagian) else LaporKampusApp()
+        }
     }
 }
