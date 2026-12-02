@@ -1,12 +1,18 @@
 package com.example.tugas2
 
+import com.example.tugas2.data.ambilLaporan
+import com.example.tugas2.data.ambilRiwayat
+import com.example.tugas2.data.muatDetail
 import com.example.tugas2.model.Laporan
 import com.example.tugas2.model.Ruang
 import com.example.tugas2.model.StatusLaporan
 import com.example.tugas2.model.adaFoto
 import com.example.tugas2.model.label
 import com.example.tugas2.model.ringkas
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.runBlocking
+import kotlin.system.measureTimeMillis
 
 fun main() = runBlocking {
     println("BAGIAN 1 - MODEL DATA")
@@ -32,4 +38,34 @@ fun main() = runBlocking {
 
     val ruang = Ruang("GKU 1 R201", "Gedung Kuliah Umum 1", 40, null)
     println("ruang               : $ruang")
+
+    println()
+    println("BAGIAN 2 - COROUTINES")
+
+    println("-- berurutan --")
+    val urut = measureTimeMillis {
+        val laporan = ambilLaporan(7)
+        println("laporan : selesai di t = 1000 ms (${laporan.judul})")
+        val riwayat = ambilRiwayat(7)
+        println("riwayat : selesai setelah laporan (${riwayat.size} entri)")
+    }
+    println("total   : $urut ms")
+
+    println()
+    println("-- bersamaan (async) --")
+    val serentak = measureTimeMillis {
+        val (laporan, riwayat) = coroutineScope {
+            val l = async { ambilLaporan(7) }
+            val r = async { ambilRiwayat(7) }
+            l.await() to r.await()
+        }
+        println("laporan : ${laporan.ringkas()}")
+        println("riwayat : $riwayat")
+    }
+    println("total   : $serentak ms")
+
+    println()
+    println("-- muatDetail (withContext Dispatchers.IO) --")
+    val detail = muatDetail(7)
+    println("detail  : ${detail.judul}")
 }
