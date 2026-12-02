@@ -18,6 +18,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tugas3.data.contohLaporan
+import com.example.tugas3.data.laporanAktifTerbaru
 import com.example.tugas3.model.Laporan
 import com.example.tugas3.model.StatusLaporan
 import com.example.tugas3.ui.SapaPelapor
@@ -26,17 +28,15 @@ import com.example.tugas3.ui.components.BarisLokasiTanpaWeight
 import com.example.tugas3.ui.components.KartuLaporan
 import com.example.tugas3.ui.components.PerbandinganModifier
 import com.example.tugas3.ui.components.TombolAksi
+import com.example.tugas3.ui.screen.LayarDaftar
 
 @Composable
 fun LaporKampusApp() {
     MaterialTheme {
-        Surface {
-            Column(modifier = Modifier.padding(16.dp)) {
-                SapaPelapor(nama = "Rina")
-                Spacer(Modifier.height(12.dp))
-                TombolAksi(onKirim = {}, onSimpanDraf = {}, onBatal = {})
-            }
-        }
+        LayarDaftar(
+            semua = laporanAktifTerbaru(contohLaporan).take(20),
+            onPilih = {},
+        )
     }
 }
 
