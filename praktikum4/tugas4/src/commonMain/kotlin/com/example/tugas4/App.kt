@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.example.tugas4.ui.bagian1.FormLaporanRemember
 import com.example.tugas4.ui.bagian1.FormLaporanVariabelBiasa
 import com.example.tugas4.ui.bagian1.FormPutarLayar
+import com.example.tugas4.ui.bagian1.TigaGayaState
 
 /** Log di layar supaya keluaran `println` ikut terlihat tanpa Logcat. */
 object Catatan {
@@ -59,6 +60,10 @@ fun Tugas4App() {
 
                 Text("3. rememberSaveable (uji putar layar)", style = MaterialTheme.typography.titleMedium)
                 FormPutarLayar()
+                Spacer(Modifier.height(16.dp))
+
+                Text("4. tiga gaya penulisan state yang sama", style = MaterialTheme.typography.titleMedium)
+                TigaGayaState()
             }
         }
     }
