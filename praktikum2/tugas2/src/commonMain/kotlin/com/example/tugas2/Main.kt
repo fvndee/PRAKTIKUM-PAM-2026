@@ -1,6 +1,7 @@
 package com.example.tugas2
 
 import com.example.tugas2.model.Laporan
+import com.example.tugas2.model.Ruang
 import com.example.tugas2.model.StatusLaporan
 import com.example.tugas2.model.adaFoto
 import com.example.tugas2.model.label
@@ -28,4 +29,7 @@ fun main() = runBlocking {
     val d = a.copy(fotoUrl = "   ")
     println("c.adaFoto()         : ${c.adaFoto()}")
     println("d.adaFoto() (spasi) : ${d.adaFoto()}")
+
+    val ruang = Ruang("GKU 1 R201", "Gedung Kuliah Umum 1", 40, null)
+    println("ruang               : $ruang")
 }
