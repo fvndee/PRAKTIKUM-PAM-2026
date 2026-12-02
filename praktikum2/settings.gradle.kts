@@ -33,3 +33,4 @@ plugins {
 
 include(":src")
 include(":shared")
+include(":tugas2")

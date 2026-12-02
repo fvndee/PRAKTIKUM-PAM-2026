@@ -1,0 +1,22 @@
+package com.example.tugas2
+
+import com.example.tugas2.model.Laporan
+import com.example.tugas2.model.StatusLaporan
+import com.example.tugas2.model.label
+import com.example.tugas2.model.ringkas
+import kotlinx.coroutines.runBlocking
+
+fun main() = runBlocking {
+    println("BAGIAN 1 - MODEL DATA")
+
+    val a = Laporan(7, "Proyektor mati", "GKU 1 R201", null)
+    val b = a.copy(status = StatusLaporan.Diproses("Pak Joko"))
+
+    println("a == b              : ${a == b}")
+    println("a.status.label()    : ${a.status.label()}")
+    println("b.status.label()    : ${b.status.label()}")
+    println("a.fotoUrl?.length ?: 0 : ${a.fotoUrl?.length ?: 0}")
+    println("a.ringkas()         : ${a.ringkas()}")
+    println("a                 : $a")
+    println("b                 : $b")
+}
