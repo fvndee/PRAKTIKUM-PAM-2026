@@ -34,7 +34,7 @@ import com.example.tugas3.ui.screen.LayarDaftar
 fun LaporKampusApp() {
     MaterialTheme {
         LayarDaftar(
-            semua = laporanAktifTerbaru(contohLaporan).take(20),
+            semua = laporanAktifTerbaru(contohLaporan).take(10),
             onPilih = {},
         )
     }

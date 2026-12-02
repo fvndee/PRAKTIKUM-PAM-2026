@@ -14,6 +14,11 @@ fun main(args: Array<String>) {
         return
     }
 
+    if (args.contains("--ukur")) {
+        ukurDaftar()
+        return
+    }
+
     application {
         Window(
             onCloseRequest = ::exitApplication,
