@@ -5,6 +5,7 @@ data class Laporan(
     val judul: String,
     val lokasi: String,
     val deskripsi: String,
+    val status: String = "Baru",
 )
 
 /**
