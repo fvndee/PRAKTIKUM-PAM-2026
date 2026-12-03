@@ -28,7 +28,6 @@ import com.example.tugas4.ui.bagian1.TigaGayaState
 import com.example.tugas4.ui.bagian2.DuaKolomSalah
 import com.example.tugas4.ui.bagian2.FormDenganKosongkan
 import com.example.tugas4.ui.bagian2.FormHoisting
-import com.example.tugas4.ui.screens.FormLaporanScreen
 import com.example.tugas4.ui.screens.LaporKampusApp
 
 /** Log di layar supaya keluaran `println` ikut terlihat tanpa Logcat. */
@@ -57,7 +56,7 @@ fun Tugas4App(bagian: Int = 0) {
                     3 -> {
                         Text("Bagian 3 - ViewModel dan MVVM", style = MaterialTheme.typography.titleLarge)
                         Spacer(Modifier.height(12.dp))
-                        FormLaporanScreen()
+                        LaporKampusApp()
                     }
                     else -> {
                         Bagian1()
