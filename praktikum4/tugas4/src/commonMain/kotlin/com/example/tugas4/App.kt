@@ -25,6 +25,7 @@ import com.example.tugas4.ui.bagian1.FormLaporanRemember
 import com.example.tugas4.ui.bagian1.FormLaporanVariabelBiasa
 import com.example.tugas4.ui.bagian1.FormPutarLayar
 import com.example.tugas4.ui.bagian1.TigaGayaState
+import com.example.tugas4.ui.bagian2.DuaKolomSalah
 import com.example.tugas4.ui.bagian2.FormDenganKosongkan
 import com.example.tugas4.ui.bagian2.FormHoisting
 
@@ -97,4 +98,9 @@ private fun Bagian2() {
     Text("2. Tambahkan tombol Kosongkan di FormLaporan",
         style = MaterialTheme.typography.titleMedium)
     FormDenganKosongkan()
+    Spacer(Modifier.height(20.dp))
+
+    Text("3. Ulangi kesalahan umum, tangkap hasilnya, lalu perbaiki",
+        style = MaterialTheme.typography.titleMedium)
+    DuaKolomSalah()
 }
