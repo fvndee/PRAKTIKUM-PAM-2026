@@ -16,6 +16,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -44,6 +46,18 @@ private val TAB = listOf(
 )
 
 /**
+ * Pindah tab tanpa menumpuk entri. Tab lama dibuang sampai start destination
+ * tapi keadaannya disimpan, lalu dipulihkan saat tab itu dibuka lagi.
+ */
+private fun NavHostController.pindahTab(rute: Any) {
+    navigate(rute) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
+/**
  * Satu NavHost untuk lima tujuan. Layar tidak menerima NavController;
  * ia menerima lambda, jadi tidak terikat pada navigasi.
  */
@@ -64,7 +78,7 @@ fun Tugas5App() {
                             TAB.forEach { tab ->
                                 NavigationBarItem(
                                     selected = tab == tabAktif,
-                                    onClick = { nav.navigate(tab.rute) },
+                                    onClick = { nav.pindahTab(tab.rute) },
                                     icon = { Text(tab.nama.take(1)) },
                                     label = { Text(tab.nama) },
                                 )

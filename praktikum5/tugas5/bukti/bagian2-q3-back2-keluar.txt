@@ -1,0 +1,1 @@
+topResumedActivity=ActivityRecord{49865144 u0 com.example.tugas4/.MainActivity t13}
