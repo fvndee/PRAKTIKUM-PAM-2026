@@ -40,6 +40,9 @@ fun FormLaporanScreen(
         Spacer(Modifier.height(12.dp))
 
         KolomTeks("Judul", state.judul, onValueChange = vm::ubahJudul)
+        state.galatJudul?.let {
+            Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(start = 16.dp))
+        }
         KolomTeks("Lokasi", state.lokasi, onValueChange = vm::ubahLokasi)
         KolomTeks("Deskripsi", state.deskripsi, onValueChange = vm::ubahDeskripsi)
 
