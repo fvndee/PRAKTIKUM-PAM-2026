@@ -2,16 +2,23 @@ package com.example.tugas5
 
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.tugas5.data.PenyimpananLaporan
@@ -25,6 +32,16 @@ import com.example.tugas5.ui.screens.LayarBeranda
 import com.example.tugas5.ui.screens.LayarDetail
 import com.example.tugas5.ui.screens.LayarForm
 import com.example.tugas5.ui.screens.LayarProfil
+import kotlin.reflect.KClass
+
+/** Satu tab menu bawah: nama, rute tujuan, dan kelas rute untuk menandai tab aktif. */
+private data class Tab(val nama: String, val rute: Any, val kelas: KClass<*>)
+
+private val TAB = listOf(
+    Tab("Beranda", RuteBeranda, RuteBeranda::class),
+    Tab("Asisten", RuteAsisten, RuteAsisten::class),
+    Tab("Profil", RuteProfil, RuteProfil::class),
+)
 
 /**
  * Satu NavHost untuk lima tujuan. Layar tidak menerima NavController;
@@ -36,36 +53,56 @@ fun Tugas5App() {
         Surface(modifier = Modifier.fillMaxSize()) {
             val nav = rememberNavController()
             val daftar by PenyimpananLaporan.laporan.collectAsState()
+            val masuk by nav.currentBackStackEntryAsState()
+            val tujuan = masuk?.destination
+            val tabAktif = TAB.firstOrNull { tujuan?.hasRoute(it.kelas) == true }
 
-            NavHost(
-                navController = nav,
-                startDestination = RuteBeranda,
-                modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing),
-            ) {
-                composable<RuteBeranda> {
-                    LayarBeranda(
-                        daftar = daftar,
-                        onBukaDetail = { id -> nav.navigate(RuteDetail(id)) },
-                        onBukaForm = { nav.navigate(RuteForm) },
-                        onBukaAsisten = { nav.navigate(RuteAsisten) },
-                        onBukaProfil = { nav.navigate(RuteProfil) },
-                    )
-                }
-                composable<RuteDetail> { entry ->
-                    val rute = entry.toRoute<RuteDetail>()
-                    LayarDetail(id = rute.id, onKembali = { nav.popBackStack() })
-                }
-                composable<RuteAsisten> {
-                    LayarAsisten(onKembali = { nav.popBackStack() })
-                }
-                composable<RuteProfil> {
-                    LayarProfil(onKembali = { nav.popBackStack() })
-                }
-                composable<RuteForm> {
-                    LayarForm(
-                        onSelesai = { nav.popBackStack() },
-                        onBatal = { nav.popBackStack() },
-                    )
+            Scaffold(
+                bottomBar = {
+                    if (tabAktif != null) {
+                        NavigationBar {
+                            TAB.forEach { tab ->
+                                NavigationBarItem(
+                                    selected = tab == tabAktif,
+                                    onClick = { nav.navigate(tab.rute) },
+                                    icon = { Text(tab.nama.take(1)) },
+                                    label = { Text(tab.nama) },
+                                )
+                            }
+                        }
+                    }
+                },
+            ) { padding ->
+                NavHost(
+                    navController = nav,
+                    startDestination = RuteBeranda,
+                    modifier = Modifier
+                        .padding(padding)
+                        .windowInsetsPadding(WindowInsets.safeDrawing),
+                ) {
+                    composable<RuteBeranda> {
+                        LayarBeranda(
+                            daftar = daftar,
+                            onBukaDetail = { id -> nav.navigate(RuteDetail(id)) },
+                            onBukaForm = { nav.navigate(RuteForm) },
+                        )
+                    }
+                    composable<RuteDetail> { entry ->
+                        val rute = entry.toRoute<RuteDetail>()
+                        LayarDetail(id = rute.id, onKembali = { nav.popBackStack() })
+                    }
+                    composable<RuteAsisten> {
+                        LayarAsisten()
+                    }
+                    composable<RuteProfil> {
+                        LayarProfil()
+                    }
+                    composable<RuteForm> {
+                        LayarForm(
+                            onSelesai = { nav.popBackStack() },
+                            onBatal = { nav.popBackStack() },
+                        )
+                    }
                 }
             }
         }

@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
  * `saveState`/`restoreState` pada menu bawah di Bagian 2.
  */
 @Composable
-fun LayarAsisten(onKembali: () -> Unit, modifier: Modifier = Modifier) {
+fun LayarAsisten(modifier: Modifier = Modifier) {
     var hitungan by rememberSaveable { mutableStateOf(0) }
 
     Column(modifier.fillMaxWidth().padding(16.dp)) {
@@ -36,7 +36,5 @@ fun LayarAsisten(onKembali: () -> Unit, modifier: Modifier = Modifier) {
             Button(onClick = { hitungan++ }) { Text("Tambah") }
             OutlinedButton(onClick = { hitungan = 0 }) { Text("Reset") }
         }
-        Spacer(Modifier.height(24.dp))
-        OutlinedButton(onClick = onKembali) { Text("Kembali ke Beranda") }
     }
 }
