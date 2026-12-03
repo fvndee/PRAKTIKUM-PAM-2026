@@ -1,0 +1,6 @@
+Keluaran Kotlin (api.kotlinlang.org/api/2.1.0/compiler/run, platform java):
+
+terima: 0
+terima: 2
+terima: 1
+selesai
