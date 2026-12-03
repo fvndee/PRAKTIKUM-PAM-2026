@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -34,6 +35,7 @@ import com.example.tugas5.ui.screens.LayarBeranda
 import com.example.tugas5.ui.screens.LayarDetail
 import com.example.tugas5.ui.screens.LayarForm
 import com.example.tugas5.ui.screens.LayarProfil
+import com.example.tugas5.viewmodel.DetailViewModel
 import kotlin.reflect.KClass
 
 /** Satu tab menu bawah: nama, rute tujuan, dan kelas rute untuk menandai tab aktif. */
@@ -103,7 +105,15 @@ fun Tugas5App() {
                     }
                     composable<RuteDetail> { entry ->
                         val rute = entry.toRoute<RuteDetail>()
-                        LayarDetail(id = rute.id, onKembali = { nav.popBackStack() })
+                        // ViewModel milik entri back stack ini: hidup selama detail terbuka.
+                        val vm: DetailViewModel = viewModel(key = "detail-${rute.id}") {
+                            DetailViewModel(rute.id)
+                        }
+                        val uiState by vm.uiState.collectAsState()
+                        LayarDetail(
+                            uiState = uiState,
+                            onKembali = { nav.popBackStack() },
+                        )
                     }
                     composable<RuteAsisten> {
                         LayarAsisten()
