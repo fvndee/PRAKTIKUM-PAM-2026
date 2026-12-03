@@ -12,6 +12,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.tugas4.ui.screens.ProfileScreen
+import com.example.tugas4.viewmodel.ProfileViewModel
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -41,7 +47,11 @@ object Catatan {
 
 @Composable
 fun Tugas4App(bagian: Int = 0) {
-    MaterialTheme {
+    val profileVm: ProfileViewModel = viewModel { ProfileViewModel() }
+    val profileState by profileVm.uiState.collectAsState()
+    MaterialTheme(
+        colorScheme = if (bagian == 4 && profileState.darkMode) darkColorScheme() else lightColorScheme(),
+    ) {
         Surface(modifier = Modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier
@@ -58,6 +68,13 @@ fun Tugas4App(bagian: Int = 0) {
                         Spacer(Modifier.height(12.dp))
                         LaporKampusApp()
                     }
+                    4 -> ProfileScreen(
+                        state = profileState,
+                        onEdit = profileVm::mulaiEdit,
+                        onSave = profileVm::simpanEdit,
+                        onCancel = profileVm::batalEdit,
+                        onDarkModeChange = profileVm::ubahDarkMode,
+                    )
                     else -> {
                         Bagian1()
                         Spacer(Modifier.height(28.dp))
