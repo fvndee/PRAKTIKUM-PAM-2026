@@ -1,0 +1,1 @@
+12-04 20:31:20.580 23090 23090 I System.out: P6_Q3 terkirim: id=101 judul=Lampu koridor padam

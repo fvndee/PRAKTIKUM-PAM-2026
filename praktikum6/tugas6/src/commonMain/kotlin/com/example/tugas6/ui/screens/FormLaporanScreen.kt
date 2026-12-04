@@ -18,8 +18,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.tugas6.data.PenyimpananLaporan
 import com.example.tugas6.model.Laporan
 import com.example.tugas6.ui.components.KolomTeks
 import com.example.tugas6.viewmodel.FormLaporanViewModel
@@ -30,7 +28,7 @@ import com.example.tugas6.viewmodel.FormLaporanViewModel
  */
 @Composable
 fun FormLaporanScreen(
-    vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() },
+    vm: FormLaporanViewModel,
     modifier: Modifier = Modifier,
 ) {
     val state by vm.uiState.collectAsState()
@@ -91,15 +89,5 @@ fun DaftarLaporan(daftar: List<Laporan>, modifier: Modifier = Modifier) {
             }
         }
     }
-}
-
-@Composable
-fun LaporKampusApp() {
-    val vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() }
-    val daftar by PenyimpananLaporan.laporan.collectAsState()
-
-    FormLaporanScreen(vm)
-    Spacer(Modifier.height(16.dp))
-    DaftarLaporan(daftar)
 }
 

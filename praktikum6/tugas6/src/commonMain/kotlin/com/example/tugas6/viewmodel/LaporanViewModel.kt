@@ -13,7 +13,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class LaporanViewModel : ViewModel() {
-    private val sumber = SumberLaporanJaringan(ApiLaporan(createHttpClient()))
+    /** Dibagi ke FormLaporanViewModel supaya form mengirim lewat jalur yang sama. */
+    val sumber = SumberLaporanJaringan(ApiLaporan(createHttpClient()))
     private val _uiState = MutableStateFlow<DaftarUiState>(DaftarUiState.Memuat)
     val uiState: StateFlow<DaftarUiState> = _uiState.asStateFlow()
 
