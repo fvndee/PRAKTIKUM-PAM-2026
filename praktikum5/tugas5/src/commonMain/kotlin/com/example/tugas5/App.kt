@@ -1,5 +1,6 @@
 package com.example.tugas5
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -73,6 +74,9 @@ fun Tugas5App() {
             val masuk by nav.currentBackStackEntryAsState()
             val tujuan = masuk?.destination
             val tabAktif = TAB.firstOrNull { tujuan?.hasRoute(it.kelas) == true }
+            BackHandler(enabled = tujuan?.hasRoute(RuteForm::class) == true) {
+                if (nav.previousBackStackEntry != null) nav.popBackStack()
+            }
 
             Scaffold(
                 bottomBar = {

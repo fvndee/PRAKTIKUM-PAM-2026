@@ -7,12 +7,14 @@ Back stack: `RuteBeranda` -> `RuteDetail(7)` -> `RuteForm`.
 Beranda tetap di dasar karena detail dan form dibuka dengan `navigate` biasa
 (tanpa `popUpTo`), jadi entri sebelumnya tidak dibuang.
 
-Tombol Kembali (`popBackStack()`) membuang entri teratas, yaitu `RuteForm`, dan
-kembali ke `RuteDetail(7)`. Isian form yang belum dikirim hilang bersama entri
-itu, sedangkan layar detail muncul lagi dengan keadaannya yang lama (ViewModel
-detailnya tidak dibuang). Menekan Kembali sekali lagi membuang `RuteDetail(7)`
-dan kembali ke Beranda; sekali lagi menutup aplikasi (Beranda adalah entri
-terakhir, bukan tujuan tab yang punya `popUpTo`).
+Saat Form terbuka, `BackHandler` di level `Tugas5App` memeriksa
+`nav.previousBackStackEntry != null`. Jika ada entri sebelumnya, ia memanggil
+`nav.popBackStack()`, sehingga Form dibuang dan layar sebelumnya tampil lagi.
+Tanpa entri sebelumnya, handler tidak memanggil pop dan Back memakai perilaku
+bawaan.
+
+Detail percobaan, termasuk versi gagal yang menaruh handler di dalam
+`composable<RuteForm>`, ada di `14-back-form.md`.
 
 ## 2. Kenapa yang dikirim ke layar detail adalah id, bukan objek `Laporan`?
 
