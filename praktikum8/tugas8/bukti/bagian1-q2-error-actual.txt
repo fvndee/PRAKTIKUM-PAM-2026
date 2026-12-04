@@ -1,0 +1,5 @@
+> Task :generateActualResourceCollectorsForDesktopMain SKIPPED
+e: file:///D:/Kuliah/Semester5/PRAKTIKUMPAM/praktikum8/tugas8/src/commonMain/kotlin/com/example/tugas8/platform/Getar.kt:4:1 The 'expect' declaration 'getar' has no 'actual' declaration in module '<commonMain> for JVM'.
+FAILURE: Build failed with an exception.
+   > Kotlin compiler: NO_ACTUAL_FOR_EXPECT
+         The 'expect' declaration 'getar' has no 'actual' declaration in module '<commonMain> for JVM'.

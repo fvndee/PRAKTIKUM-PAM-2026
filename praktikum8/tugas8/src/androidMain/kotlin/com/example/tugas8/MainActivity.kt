@@ -9,6 +9,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        AppContext.pasang(this)
         setContent { Tugas8App() }
     }
 }
+

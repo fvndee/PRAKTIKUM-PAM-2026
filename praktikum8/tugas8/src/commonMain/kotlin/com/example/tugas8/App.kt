@@ -6,12 +6,18 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.tugas8.platform.getar
 
 /**
  * Kerangka P8: fitur platform (getar, kamera) ditambahkan bertahap,
@@ -19,6 +25,8 @@ import androidx.compose.ui.unit.dp
  */
 @Composable
 fun Tugas8App() {
+    var status by remember { mutableStateOf("Belum ada aksi") }
+
     MaterialTheme {
         Surface(modifier = Modifier.fillMaxSize()) {
             Column(
@@ -28,6 +36,13 @@ fun Tugas8App() {
                 Text("Fitur Khusus Platform", style = MaterialTheme.typography.headlineSmall)
                 Spacer(Modifier.height(8.dp))
                 Text("Pertemuan 8 - expect/actual, izin, dan fitur per platform")
+                Spacer(Modifier.height(16.dp))
+
+                Button(onClick = { getar(); status = "getar() dipanggil" }) {
+                    Text("Getar")
+                }
+                Spacer(Modifier.height(8.dp))
+                Text("Status: $status")
             }
         }
     }
