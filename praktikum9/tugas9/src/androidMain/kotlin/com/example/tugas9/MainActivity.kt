@@ -12,3 +12,5 @@ class MainActivity : ComponentActivity() {
         setContent { Tugas9App() }
     }
 }
+
+
