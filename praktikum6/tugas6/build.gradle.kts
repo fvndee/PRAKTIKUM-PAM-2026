@@ -19,13 +19,19 @@ kotlin {
             implementation("org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
             implementation("org.jetbrains.androidx.navigation:navigation-compose:2.10.0")
             implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+            implementation("io.ktor:ktor-client-core:3.3.3")
+            implementation("io.ktor:ktor-client-content-negotiation:3.3.3")
+            implementation("io.ktor:ktor-serialization-kotlinx-json:3.3.3")
+            implementation("io.ktor:ktor-client-logging:3.3.3")
         }
         androidMain.dependencies {
             implementation("androidx.activity:activity-compose:1.13.0")
+            implementation("io.ktor:ktor-client-okhttp:3.3.3")
         }
         val desktopMain by getting {
             dependencies {
                 implementation(compose.desktop.currentOs)
+                implementation("io.ktor:ktor-client-cio:3.3.3")
             }
         }
     }
