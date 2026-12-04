@@ -1,1 +1,0 @@
-Belum diuji: adb tidak menemukan emulator Android. Langkah verifikasi: jalankan app online sekali, aktifkan mode pesawat, force-stop lalu buka app; data lokal harus tampil dan refresh menunjukkan pesan error.
