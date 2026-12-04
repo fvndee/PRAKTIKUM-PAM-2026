@@ -11,6 +11,7 @@ fun main() = application {
         title = "Tugas 9 - Integrasi Gemini",
         state = rememberWindowState(width = 420.dp, height = 820.dp),
     ) {
-        Tugas9App()
+        Tugas9App(com.example.tugas9.ai.AsistenPalsu())
     }
 }
+

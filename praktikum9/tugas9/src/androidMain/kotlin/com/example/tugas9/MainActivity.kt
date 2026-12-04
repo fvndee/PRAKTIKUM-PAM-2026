@@ -9,9 +9,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { Tugas9App() }
+        setContent { Tugas9App(com.example.tugas9.ai.AsistenPalsu()) }
     }
 }
+
 
 
 
