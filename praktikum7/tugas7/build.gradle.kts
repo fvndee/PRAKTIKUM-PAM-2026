@@ -32,6 +32,7 @@ kotlin {
             implementation("androidx.activity:activity-compose:1.13.0")
             implementation("io.ktor:ktor-client-okhttp:3.3.3")
             implementation("app.cash.sqldelight:android-driver:2.1.0")
+            implementation("app.cash.sqldelight:sqlite-driver:2.1.0")
         }
         val desktopMain by getting {
             dependencies {
