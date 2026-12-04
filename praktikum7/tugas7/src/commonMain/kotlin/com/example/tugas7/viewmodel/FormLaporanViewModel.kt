@@ -31,7 +31,11 @@ class FormLaporanViewModel(
         }
         viewModelScope.launch(Dispatchers.Default) {
             _uiState.debounce(500).collect { state ->
-                sumber.simpanDraf(state.judul, state.lokasi, state.deskripsi)
+                if (state.judul.isBlank() && state.lokasi.isBlank() && state.deskripsi.isBlank()) {
+                    sumber.hapusDraf()
+                } else {
+                    sumber.simpanDraf(state.judul, state.lokasi, state.deskripsi)
+                }
             }
         }
     }
