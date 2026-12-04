@@ -15,11 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.tugas10.viewmodel.FormLaporanViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 /** Layar tipis: hanya menampilkan state dan meneruskan aksi ke ViewModel. */
 @Composable
 fun FormLaporanScreen(
-    vm: FormLaporanViewModel,
+    vm: FormLaporanViewModel = koinViewModel(),
     modifier: Modifier = Modifier,
 ) {
     val state by vm.uiState.collectAsState()
@@ -54,3 +55,4 @@ fun FormLaporanScreen(
         }
     }
 }
+
