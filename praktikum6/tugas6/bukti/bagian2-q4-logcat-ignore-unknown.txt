@@ -1,0 +1,2 @@
+12-04 20:09:42.234 11598 11598 I P6_Q4BUKTI: tanpa ignoreUnknownKeys -> JsonDecodingException
+12-04 20:09:42.249 11598 11598 I P6_Q4BUKTI: dengan ignoreUnknownKeys -> LaporanDto(id=1, title=AC mati, body=Ruang panas, userId=1)
