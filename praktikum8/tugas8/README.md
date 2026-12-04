@@ -16,9 +16,10 @@ izin kamera).
 ## Status uji
 
 - Android (`emulator-5554`): getar, gedung terdekat, kabar status, dialog izin
-  kamera (diberikan / ditolak sekali / ditolak dua kali), tombol
-  `Buka Pengaturan`, dan dialog ulang setelah `pm clear` — semua ada bukti di
-  `bukti/`.
+  kamera, penolakan sekali dan dua kali, tombol `Buka Pengaturan`, dan dialog
+  ulang setelah `pm clear` — bukti di `bukti/`.
+- Jalur izin **diberikan** belum terekam: emulator tidak punya aplikasi kamera,
+  jadi yang tertangkap baru dialog izinnya.
 - Desktop: `:desktopJar` berhasil. Perilaku desktop adalah cetak ke konsol dan
   `onFoto(null)`; belum dijalankan dengan tangkapan layar pada sesi ini.
 
