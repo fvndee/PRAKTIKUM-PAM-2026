@@ -20,6 +20,13 @@ import kotlinx.coroutines.launch
 
 class LaporanViewModel(db: LaporKampusDb) : ViewModel() {
     private val sumber = SumberLaporanOffline(db, ApiLaporan(createHttpClient()))
+    val queryDemo = sumber
+    val simpanLaporan: suspend (com.example.tugas7.model.Laporan) -> Unit = { laporan ->
+        db.laporanQueries.simpan(
+            System.currentTimeMillis(), laporan.judul, laporan.lokasi,
+            laporan.deskripsi, laporan.status, null,
+        )
+    }
     val laporan = db.laporanQueries.semua().asFlow()
         .mapToList(Dispatchers.Default)
         .map { it.map { row -> row.keLaporan() } }

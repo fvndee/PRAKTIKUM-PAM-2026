@@ -17,10 +17,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.tugas7.data.ApiLaporan
 import com.example.tugas7.data.DriverFactory
 import com.example.tugas7.data.SumberLaporanOffline
-import com.example.tugas7.data.createHttpClient
 import com.example.tugas7.db.LaporKampusDb
 import com.example.tugas7.model.Laporan
 import com.example.tugas7.ui.screens.FormLaporanScreen
@@ -34,16 +32,10 @@ fun Tugas7App(driverFactory: DriverFactory) {
         LaporKampusDb(driverFactory.createDriver())
     }
     val vm: LaporanViewModel = viewModel(key = "laporan") { LaporanViewModel(db) }
-    val sumber = androidx.compose.runtime.remember(db) { SumberLaporanOffline(db, ApiLaporan(createHttpClient())) }
-    val queryDemoVm: QueryDemoViewModel = viewModel(key = "query-demo") { QueryDemoViewModel(sumber) }
+    val queryDemoVm: QueryDemoViewModel = viewModel(key = "query-demo") { QueryDemoViewModel(vm.queryDemo) }
     val queryDemo by queryDemoVm.hasil.collectAsState(emptyList())
     val formVm: FormLaporanViewModel = viewModel(key = "form") {
-        FormLaporanViewModel(sumber) { laporan ->
-            db.laporanQueries.simpan(
-                System.currentTimeMillis(), laporan.judul, laporan.lokasi,
-                laporan.deskripsi, laporan.status, null,
-            )
-        }
+        FormLaporanViewModel(vm.queryDemo, vm.simpanLaporan)
     }
     val laporan by vm.laporan.collectAsState(emptyList())
     val pesan by vm.pesan.collectAsState()
