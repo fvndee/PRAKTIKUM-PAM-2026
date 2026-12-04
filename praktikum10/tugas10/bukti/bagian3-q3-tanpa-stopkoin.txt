@@ -1,0 +1,7 @@
+ModulAplikasiTest[desktop] > formViewModelDirakitKoin[desktop] FAILED
+    org.koin.core.error.KoinApplicationAlreadyStartedException at ModulAplikasiTest.kt:28
+14 tests completed, 1 failed
+> Task :desktopTest FAILED
+FAILURE: Build failed with an exception.
+Execution failed for task ':desktopTest'.
+BUILD FAILED in 7s
