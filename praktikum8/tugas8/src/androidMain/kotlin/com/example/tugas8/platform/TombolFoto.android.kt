@@ -70,6 +70,16 @@ actual fun TombolFoto(onFoto: (ByteArray?) -> Unit) {
                 "Izin kamera dimatikan. Aktifkan bila perlu.",
                 color = MaterialTheme.colorScheme.error,
             )
+            Button(onClick = {
+                // Setelah ditolak permanen dialog tidak muncul lagi; tawarkan Pengaturan.
+                val intent = android.content.Intent(
+                    android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    android.net.Uri.parse("package:${context.packageName}"),
+                ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                context.startActivity(intent)
+            }) {
+                Text("Buka Pengaturan")
+            }
         }
         pesan?.let {
             Spacer(Modifier.height(4.dp))
