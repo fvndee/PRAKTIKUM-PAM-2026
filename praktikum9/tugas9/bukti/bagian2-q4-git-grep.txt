@@ -1,0 +1,12 @@
+Perintah: git log -p | grep -c "GEMINI_API_KEY="
+Hasil: 2
+Baris yang cocok:
++   GEMINI_API_KEY=
++GEMINI_API_KEY=
+(keduanya placeholder kosong: local.properties.example dan dokumentasi)
+
+Perintah: git log -p | grep -c "GEMINI_API_KEY=AIza"
+Hasil: 0
+
+Cek gitignore:
+praktikum9/tugas9/.gitignore:5:local.properties   local.properties
