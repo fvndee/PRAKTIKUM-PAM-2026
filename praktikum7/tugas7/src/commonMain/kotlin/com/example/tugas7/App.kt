@@ -26,6 +26,7 @@ import com.example.tugas7.model.Laporan
 import com.example.tugas7.ui.screens.FormLaporanScreen
 import com.example.tugas7.viewmodel.FormLaporanViewModel
 import com.example.tugas7.viewmodel.LaporanViewModel
+import com.example.tugas7.viewmodel.QueryDemoViewModel
 
 @Composable
 fun Tugas7App(driverFactory: DriverFactory) {
@@ -34,6 +35,8 @@ fun Tugas7App(driverFactory: DriverFactory) {
     }
     val vm: LaporanViewModel = viewModel(key = "laporan") { LaporanViewModel(db) }
     val sumber = androidx.compose.runtime.remember(db) { SumberLaporanOffline(db, ApiLaporan(createHttpClient())) }
+    val queryDemoVm: QueryDemoViewModel = viewModel(key = "query-demo") { QueryDemoViewModel(sumber) }
+    val queryDemo by queryDemoVm.hasil.collectAsState(emptyList())
     val formVm: FormLaporanViewModel = viewModel(key = "form") {
         FormLaporanViewModel(sumber) { laporan ->
             db.laporanQueries.simpan(
@@ -48,6 +51,8 @@ fun Tugas7App(driverFactory: DriverFactory) {
     MaterialTheme {
         Column(Modifier.fillMaxSize().padding(16.dp)) {
             Text("Laporan offline-first", style = MaterialTheme.typography.headlineSmall)
+            Text("Uji query SQLDelight:")
+            queryDemo.forEach { Text(it) }
             FormLaporanScreen(vm = formVm)
             if (pesan != null) {
                 Text(pesan!!, color = MaterialTheme.colorScheme.error)

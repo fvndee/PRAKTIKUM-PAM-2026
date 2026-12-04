@@ -19,6 +19,15 @@ class SumberLaporanOffline(
     fun ambilDraf() = db.laporanQueries.ambilDraf().executeAsOneOrNull()
     fun hapusDraf() = db.laporanQueries.hapusDraf()
 
+    suspend fun ujiSimpanDanBaca(): List<String> {
+        db.transaction {
+            db.laporanQueries.hapusSemua()
+            db.laporanQueries.simpan(7, "AC mati", "GKU 1 R201", "Ruang panas", "Baru", null)
+            db.laporanQueries.simpan(8, "Kursi patah", "GKU 2 R305", "Kaki longgar", "Baru", null)
+        }
+        return db.laporanQueries.semua().executeAsList().map { "#${it.id} ${it.judul} ${it.lokasi} ${it.status}" }
+    }
+
     fun pantauSemua(): Flow<List<Laporan>> = db.laporanQueries.semua()
         .asFlow()
         .mapToList(Dispatchers.Default)

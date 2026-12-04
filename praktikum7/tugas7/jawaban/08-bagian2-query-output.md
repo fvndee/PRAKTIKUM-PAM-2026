@@ -1,16 +1,11 @@
-# Bagian 2 Q4 - `simpan` dua kali, lalu `executeAsList()`
+# Bagian 2 Q4 - Query `simpan` dan `executeAsList()`
 
-Uji Android memanggil:
+`QueryDemoViewModel` memanggil `simpan` dua kali, lalu `executeAsList()` melalui
+`SumberLaporanOffline.ujiSimpanDanBaca()`. Hasil ditampilkan di layar Android
+sebagai `#8 Kursi patah ...` lalu `#7 AC mati ...`, sesuai `ORDER BY id DESC`.
+Tipe baris hasil adalah generated `LaporanEntity`: `id` menjadi `Long`, kolom
+teks wajib `String`, dan `petugas` nullable `String?`.
 
-```kotlin
-q.hapusSemua()
-q.simpan(7, "AC mati", "GKU 1 R201", "Ruang panas", "Baru", null)
-q.simpan(8, "Kursi patah", "GKU 2 R305", "Kaki longgar", "Baru", null)
-q.semua().executeAsList()
-```
-
-Query `semua` mengurutkan `id DESC`, jadi hasil mengandung #8 lebih dulu,
-lalu #7. Setiap baris bertipe generated `LaporanEntity`; kolom `id` menjadi
-`Long`, teks wajib menjadi `String`, dan `petugas` nullable menjadi `String?`.
-
-Output aktual dicatat di `bukti/bagian2-q4-query-output.txt`.
+Uji query berjalan saat aplikasi dibuka. Output tersimpan pada area `Uji query
+SQLDelight` di layar. Screenshot masih tertunda karena ADB tidak menemukan
+emulator Android saat ini.
