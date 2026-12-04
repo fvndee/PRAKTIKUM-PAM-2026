@@ -21,11 +21,12 @@ class SumberLaporanOffline(
 
     suspend fun ujiSimpanDanBaca(): List<String> {
         db.transaction {
-            db.laporanQueries.hapusSemua()
-            db.laporanQueries.simpan(7, "AC mati", "GKU 1 R201", "Ruang panas", "Baru", null)
-            db.laporanQueries.simpan(8, "Kursi patah", "GKU 2 R305", "Kaki longgar", "Baru", null)
+            db.laporanQueries.simpan(9007, "Uji AC mati", "GKU 1 R201", "Ruang panas", "Baru", null)
+            db.laporanQueries.simpan(9008, "Uji kursi patah", "GKU 2 R305", "Kaki longgar", "Baru", null)
         }
-        return db.laporanQueries.semua().executeAsList().map { "#${it.id} ${it.judul} ${it.lokasi} ${it.status}" }
+        return db.laporanQueries.semua().executeAsList()
+            .filter { it.id == 9008L || it.id == 9007L }
+            .map { "#${it.id} ${it.judul} ${it.lokasi} ${it.status}" }
     }
 
     fun pantauSemua(): Flow<List<Laporan>> = db.laporanQueries.semua()
