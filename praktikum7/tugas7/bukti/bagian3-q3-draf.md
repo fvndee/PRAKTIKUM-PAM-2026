@@ -1,1 +1,0 @@
-Verifikasi runtime belum direkam: emulator Android tidak tersambung ADB. Implementasi menyimpan draf setelah 500 ms tanpa perubahan, memuat ulang dari tabel `Draf`, dan menghapus draf setelah submit sukses. Jalankan Android, isi tiga field, force-stop lalu buka ulang untuk menangkap bukti UI.

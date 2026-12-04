@@ -22,8 +22,10 @@ class LaporanViewModel(db: LaporKampusDb) : ViewModel() {
     private val sumber = SumberLaporanOffline(db, ApiLaporan(createHttpClient()))
     val queryDemo = sumber
     val simpanLaporan: suspend (com.example.tugas7.model.Laporan) -> Unit = { laporan ->
+        // id baris baru = id terbesar + 1; jangan pakai timestamp (meluap jadi Int).
+        val id = (db.laporanQueries.semua().executeAsList().maxOfOrNull { it.id } ?: 0L) + 1
         db.laporanQueries.simpan(
-            System.currentTimeMillis(), laporan.judul, laporan.lokasi,
+            id, laporan.judul, laporan.lokasi,
             laporan.deskripsi, laporan.status, null,
         )
     }
@@ -48,3 +50,4 @@ class LaporanViewModel(db: LaporKampusDb) : ViewModel() {
         }
     }
 }
+

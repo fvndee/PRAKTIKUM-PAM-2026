@@ -43,7 +43,8 @@ fun Tugas7App(driverFactory: DriverFactory) {
     MaterialTheme {
         Column(Modifier.fillMaxSize().padding(16.dp)) {
             Text("Laporan offline-first", style = MaterialTheme.typography.headlineSmall)
-            Text("Uji query SQLDelight:")
+            Button(onClick = vm::segarkan) { Text("Muat ulang") }
+            Text("Uji query SQLDelight: (total ${laporan.size})")
             queryDemo.forEach { Text(it) }
             FormLaporanScreen(vm = formVm)
             if (pesan != null) {
@@ -66,3 +67,4 @@ fun Tugas7App(driverFactory: DriverFactory) {
         }
     }
 }
+
