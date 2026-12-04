@@ -1,0 +1,33 @@
+=== curl -i /users/1 ===
+HTTP/1.1 200 OK
+Date: Fri, 04 Dec 2026 11:07:09 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 509
+Connection: keep-alive
+access-control-allow-credentials: true
+Cache-Control: max-age=43200
+etag: W/"1fd-+2Y3G3w049iSZtw5t1mzSnunngE"
+expires: -1
+pragma: no-cache
+vary: Origin, Accept-Encoding
+x-content-type-options: nosniff
+
+=== curl -i /users/999 ===
+HTTP/1.1 404 Not Found
+Date: Fri, 04 Dec 2026 11:07:09 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 2
+Connection: keep-alive
+access-control-allow-credentials: true
+Cache-Control: max-age=43200
+etag: W/"2-vyGp6PvFo4RvsFtPoIWeCReyIC8"
+expires: -1
+pragma: no-cache
+vary: Origin, Accept-Encoding
+x-content-type-options: nosniff
+
+=== body /users/1 (singkat) ===
+{ "id": 1, "name": "Leanne Graham", "username": "Bret", ... }
+
+=== body /users/999 ===
+{}
