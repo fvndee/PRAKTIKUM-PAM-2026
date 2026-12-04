@@ -1,0 +1,6 @@
+Read more: https://kotl.in/kmp-project-structure-migration
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+e: file:///D:/Kuliah/Semester5/PRAKTIKUMPAM/praktikum8/tugas8/src/commonMain/kotlin/com/example/tugas8/UjiImportAndroid.kt:3:8 Unresolved reference 'android'.
+e: file:///D:/Kuliah/Semester5/PRAKTIKUMPAM/praktikum8/tugas8/src/commonMain/kotlin/com/example/tugas8/UjiImportAndroid.kt:5:18 Unresolved reference 'Context'.
+e: file:///D:/Kuliah/Semester5/PRAKTIKUMPAM/praktikum8/tugas8/src/commonMain/kotlin/com/example/tugas8/UjiImportAndroid.kt:5:37 Unresolved reference 'packageName'.
+FAILURE: Build failed with an exception.
