@@ -1,1 +1,4 @@
-Runtime output belum direkam karena ADB tidak menemukan emulator Android. Query demo menyimpan ID 9007 dan 9008 tanpa menghapus data lain, lalu membaca dengan `semua().executeAsList()` dan memfilter ID demo. Urutan yang diharapkan: #9008 kemudian #9007 karena `ORDER BY id DESC`. Build Android dan Desktop lulus.
+Logcat P7_Q4 (emulator-5554):
+I P7_Q4: queryDemo=[LaporanEntity(id=9008, judul=Uji kursi patah, lokasi=GKU 2 R305, deskripsi=Kaki longgar, status=Baru, petugas=null), LaporanEntity(id=9007, judul=Uji AC mati, lokasi=GKU 1 R201, deskripsi=Ruang panas, status=Baru, petugas=null)]
+
+Dua baris tersimpan; urutan baca DESC -> 9008 lalu 9007.
