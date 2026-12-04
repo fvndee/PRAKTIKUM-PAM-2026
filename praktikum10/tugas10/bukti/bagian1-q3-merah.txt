@@ -1,0 +1,9 @@
+> Task :desktopTest FAILED
+FormLaporanUiStateTest[desktop] > formKosongTidakBisaDikirim[desktop] FAILED
+    java.lang.AssertionError at FormLaporanUiStateTest.kt:13
+FormLaporanUiStateTest[desktop] > judulDanLokasiTerisiBisaDikirim[desktop] FAILED
+    java.lang.AssertionError at FormLaporanUiStateTest.kt:25
+4 tests completed, 2 failed
+FAILURE: Build failed with an exception.
+Execution failed for task ':desktopTest'.
+BUILD FAILED in 16s
