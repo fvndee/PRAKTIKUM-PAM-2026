@@ -19,14 +19,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.tugas8.domain.Koordinat
 import com.example.tugas8.domain.gedungTerdekat
+import com.example.tugas8.platform.Pemberitahu
 import com.example.tugas8.platform.getar
 
 /**
- * Kerangka P8: fitur platform (getar, kamera) ditambahkan bertahap,
- * satu commit per soal.
+ * Satu pemanggilan di commonMain; implementasinya datang dari titik masuk
+ * tiap platform (MainActivity / main desktop).
  */
 @Composable
-fun Tugas8App() {
+fun Tugas8App(pemberitahu: Pemberitahu) {
     var status by remember { mutableStateOf("Belum ada aksi") }
 
     MaterialTheme {
@@ -51,9 +52,15 @@ fun Tugas8App() {
                     Text("Gedung terdekat")
                 }
                 Spacer(Modifier.height(8.dp))
+                Button(onClick = {
+                    pemberitahu.tampilkan("Laporan #7", "Diproses")
+                    status = "Kabar status dikirim"
+                }) {
+                    Text("Kabar status")
+                }
+                Spacer(Modifier.height(8.dp))
                 Text("Status: $status")
             }
         }
     }
 }
-

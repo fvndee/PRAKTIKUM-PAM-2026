@@ -18,6 +18,7 @@ kotlin {
         }
         androidMain.dependencies {
             implementation("androidx.activity:activity-compose:1.13.0")
+            implementation("androidx.core:core-ktx:1.19.0")
         }
         val desktopMain by getting {
             dependencies {
@@ -50,3 +51,4 @@ compose.desktop {
         mainClass = "com.example.tugas8.MainKt"
     }
 }
+
