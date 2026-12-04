@@ -14,6 +14,11 @@ class SumberLaporanOffline(
     private val db: LaporKampusDb,
     private val api: ApiLaporan,
 ) {
+    fun simpanDraf(judul: String, lokasi: String, deskripsi: String) =
+        db.laporanQueries.simpanDraf(judul, lokasi, deskripsi)
+    fun ambilDraf() = db.laporanQueries.ambilDraf().executeAsOneOrNull()
+    fun hapusDraf() = db.laporanQueries.hapusDraf()
+
     fun pantauSemua(): Flow<List<Laporan>> = db.laporanQueries.semua()
         .asFlow()
         .mapToList(Dispatchers.Default)

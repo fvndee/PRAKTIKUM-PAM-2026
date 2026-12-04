@@ -1,10 +1,10 @@
 # Bagian 2 Q3 - `DriverFactory`
 
-`DriverFactory` adalah `expect` di `commonMain`, karena kode bersama hanya perlu
-meminta `SqlDriver`. Android membuat `AndroidSqliteDriver` dengan
-`applicationContext` dan nama file `laporkampus.db`. Desktop membuat
-`JdbcSqliteDriver` dengan URL `jdbc:sqlite:laporkampus.db` dan memastikan schema
-terbuat.
+`DriverFactory` adalah `expect` di `commonMain`; Android dan Desktop menyediakan
+`actual` sendiri. Android menggunakan `AndroidSqliteDriver` dengan
+`applicationContext` dan `laporkampus.db`. Desktop menggunakan
+`JdbcSqliteDriver("jdbc:sqlite:laporkampus.db", ...)` dan membuat schema saat
+membuka database.
 
-Kedua target tetap memakai generated `LaporKampusDb.Schema`. Implementasi driver
-berbeda karena akses database platform berbeda; query dan repository tetap sama.
+Kedua platform menghasilkan `SqlDriver` untuk `LaporKampusDb.Schema`. Query
+SQLDelight dan repository tetap berada di `commonMain`.
