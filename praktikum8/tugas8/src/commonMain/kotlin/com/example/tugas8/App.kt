@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.example.tugas8.domain.Koordinat
 import com.example.tugas8.domain.gedungTerdekat
 import com.example.tugas8.platform.Pemberitahu
+import com.example.tugas8.platform.TombolFoto
 import com.example.tugas8.platform.getar
 
 /**
@@ -59,8 +60,17 @@ fun Tugas8App(pemberitahu: Pemberitahu) {
                     Text("Kabar status")
                 }
                 Spacer(Modifier.height(8.dp))
+                TombolFoto { foto ->
+                    status = if (foto == null) {
+                        "Tanpa foto, laporan tetap terkirim"
+                    } else {
+                        "Foto terambil: ${foto.size} byte"
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
                 Text("Status: $status")
             }
         }
     }
 }
+
