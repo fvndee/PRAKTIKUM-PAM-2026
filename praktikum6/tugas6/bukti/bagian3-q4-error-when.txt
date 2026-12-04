@@ -1,0 +1,5 @@
+e: file:///D:/Kuliah/Semester5/PRAKTIKUMPAM/praktikum6/tugas6/src/commonMain/kotlin/com/example/tugas6/App.kt:55:17 'when' expression must be exhaustive. Add the 'Kosong' branch or an 'else' branch.
+
+FAILURE: Build failed with an exception.
+   > Kotlin compiler: NO_ELSE_IN_WHEN
+         'when' expression must be exhaustive. Add the 'Kosong' branch or an 'else' branch.

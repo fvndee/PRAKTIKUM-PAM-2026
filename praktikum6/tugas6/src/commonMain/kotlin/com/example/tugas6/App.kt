@@ -54,6 +54,7 @@ fun Tugas6App() {
                 Spacer(Modifier.height(12.dp))
                 when (val current = state) {
                     DaftarUiState.Memuat -> CircularProgressIndicator()
+                    DaftarUiState.Kosong -> Text("Belum ada laporan.")
                     is DaftarUiState.Gagal -> {
                         Text(current.pesan, color = MaterialTheme.colorScheme.error)
                         Button(onClick = vm::muat) { Text("Coba lagi") }
