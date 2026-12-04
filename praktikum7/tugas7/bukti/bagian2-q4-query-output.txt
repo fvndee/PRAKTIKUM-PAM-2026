@@ -1,1 +1,1 @@
-Belum direkam: emulator Android offline saat pengerjaan. Kode uji menjalankan dua simpan berbeda (id 7 dan 8), lalu `semua().executeAsList()`; query `ORDER BY id DESC`, sehingga urutan terverifikasi setelah dijalankan di emulator: #8 kemudian #7.
+Runtime output belum direkam karena ADB tidak menemukan emulator Android. Query demo menyimpan ID 9007 dan 9008 tanpa menghapus data lain, lalu membaca dengan `semua().executeAsList()` dan memfilter ID demo. Urutan yang diharapkan: #9008 kemudian #9007 karena `ORDER BY id DESC`. Build Android dan Desktop lulus.
