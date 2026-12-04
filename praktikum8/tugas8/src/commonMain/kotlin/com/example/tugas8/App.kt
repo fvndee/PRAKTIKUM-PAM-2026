@@ -17,6 +17,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.tugas8.domain.Koordinat
+import com.example.tugas8.domain.gedungTerdekat
 import com.example.tugas8.platform.getar
 
 /**
@@ -42,8 +44,16 @@ fun Tugas8App() {
                     Text("Getar")
                 }
                 Spacer(Modifier.height(8.dp))
+                Button(onClick = {
+                    val posisi = Koordinat(-6.9705, 107.6305)
+                    status = "Gedung terdekat: ${gedungTerdekat(posisi)}"
+                }) {
+                    Text("Gedung terdekat")
+                }
+                Spacer(Modifier.height(8.dp))
                 Text("Status: $status")
             }
         }
     }
 }
+
